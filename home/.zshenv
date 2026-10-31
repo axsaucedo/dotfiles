@@ -4,26 +4,15 @@
 
 typeset -U path PATH
 
-# Homebrew (provides asdf, databricks, copilot, ...)
+# Homebrew (provides databricks, copilot, ...)
 [ -d /opt/homebrew/bin ] && path=(/opt/homebrew/bin /opt/homebrew/sbin $path)
 
-# asdf shims. Guard on the shims dir being non-empty, not on `command -v asdf`:
-# in a bare non-interactive env the asdf binary (~/.asdf/bin) is not yet on PATH,
-# so the binary check silently dropped the shims for exactly the agent shells this
-# file exists to serve. An empty shims dir means a dead asdf install; skip that.
-[ -x "$HOME/.asdf/bin/asdf" ] && path=("$HOME/.asdf/bin" $path)
-_asdf_dir="${ASDF_DATA_DIR:-$HOME/.asdf}/shims"
-_asdf_shims=($_asdf_dir/*(N))
-(( $#_asdf_shims )) && path=("$_asdf_dir" $path)
-unset _asdf_dir _asdf_shims
-
-# uv / pipx tools (zllm)
+# uv / pipx tools (zllm) and npm -g binaries (npm prefix is ~/.local, so pixi
+# updates of the nodejs env can no longer wipe global packages)
 path=("$HOME/.local/bin" $path)
 
-# pixi global tools
+# pixi global tools (node, npm, python, ...)
 [ -d "$HOME/.pixi/bin" ] && path=("$HOME/.pixi/bin" $path)
-# npm -g binaries from the pixi nodejs env
-[ -d "$HOME/.pixi/envs/nodejs/bin" ] && path=($path "$HOME/.pixi/envs/nodejs/bin")
 
 # Tools needed by non-interactive shells
 export VISUAL=nvim
