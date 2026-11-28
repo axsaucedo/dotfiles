@@ -8,7 +8,7 @@
 ################# Syntax Highlighting #################
 # Note: Requires git-delta to be installed
 [core]
-    pager = /Users/asaucedo/Programming/external/delta/target/release/delta
+	pager = delta
 
 [delta]
     side-by-side = 140
