@@ -15,12 +15,12 @@
     line-numbers = true
     navigate = true  # use n and N to move between diff sections
 
-    # Custom stles for dark terminal
+    # Custom styles for dark terminal
     syntax-theme = Monokai Extended Bright
     file-style = cyan
 
 [interactive]
-    diffFilter = delta-smart
+	diffFilter = delta --color-only
 
 [merge]
     conflictStyle = zdiff3
