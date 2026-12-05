@@ -12,7 +12,6 @@
 _P_LIST="${${(%):-%x}:A:h}/p_list.py"
 # System Python: the pyenv shim adds a noticeable delay to every keypress reload.
 _P_PY=/usr/bin/python3; [ -x "$_P_PY" ] || _P_PY=python3
-unalias p 2>/dev/null
 
 p() {
   local out key line target url acct

@@ -197,6 +197,9 @@ _dots_nudge
 # Pick a known dotfile and open it. Only the basename is shown -- the names are
 # distinct and a narrow pane has no room for twelve copies of $HOME. The full
 # path rides along in a trailing tab-delimited field that fzf never displays.
+# p: fzf project picker (local repos, Claude folders, GitHub); see the file.
+[ -r ~/.config/p/p.zsh ] && source ~/.config/p/p.zsh
+
 z() {
   # NOT `path`: that name is tied to $PATH in zsh, and a local scalar of that
   # name empties PATH inside the function -- fzf itself stops resolving.
@@ -316,6 +319,7 @@ _TIPS=(
   "lt / tree -- eza tree view (-L 4 for deeper); la/l show a git column"
   "duh -- dust disk usage, dotfiles included; duhh for full depth"
   "git-stash-apply / gb / gl -- fzf pickers for stashes, branches, commits"
+  "p -- fzf over every project: enter cd, ctrl-r make run, ctrl-a adds GitHub"
   "z -- fzf list of every key dotfile, what it is and when zsh reads it"
   "zz -- live rg across all dotfiles (incl. untracked ones); enter opens at the line"
 )
