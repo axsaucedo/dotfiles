@@ -45,7 +45,6 @@ else
 fi
 # Speed test
 alias speedtest=librespeed-cli
-alias p='python3'
 # Run time start for zsh
 alias timez="time zsh -i -c echo"
 

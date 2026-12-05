@@ -147,7 +147,7 @@ To check which half is broken, run `cat -v` **outside** tmux and press the key: 
 - ~300 lines of Linux/WSL/Windows config for binaries that do not exist on this machine.
 - Duplicate `PATH` entries and 15 nonexistent directories; no `typeset -U path`.
 - `pyenv init -` should be `pyenv init - --no-rehash` to stop the lock recurrence above.
-- Aliases defined twice: `p`, `gpge`. `alias cdg=cd $GOPATH` is broken (unquoted).
+- Alias defined twice: `gpge`. `alias cdg=cd $GOPATH` is broken (unquoted).
 
 Do not fix these opportunistically as part of unrelated work — they are a separate, deliberate cleanup with its own verification (alias parity diff, startup timing).
 
