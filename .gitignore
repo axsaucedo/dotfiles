@@ -29,3 +29,6 @@ __pycache__/
 # auto-commit watch fire on every vim session.
 home/.vim/.netrwhist
 home/.vim/spell/*.spl
+
+# Git worktrees for parallel work
+.github/worktrees/
