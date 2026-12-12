@@ -12,8 +12,38 @@
 _P_LIST="${${(%):-%x}:A:h}/p_list.py"
 # System Python: the pyenv shim adds a noticeable delay to every keypress reload.
 _P_PY=/usr/bin/python3; [ -x "$_P_PY" ] || _P_PY=python3
+# The Claude session that built p; "p config" resumes it to extend p.
+# Resume only finds a session from the folder it was started in.
+_P_SESSION=77772846-5169-4ca6-96fb-4d96f4f656d4
+_P_SESSION_DIR=~/Programming/lernspiel
+
+_p_help() {
+  cat <<'HELP'
+p [query]          pick a project (fzf), query pre-filled
+  enter            cd into it (clones it first if it is only on GitHub)
+  ctrl-r           cd and run it: make run, else npm run dev / npm start
+  ctrl-o           cd and open $EDITOR
+  ctrl-g           open it on GitHub
+  ctrl-a / ctrl-l  show all (GitHub-only, gone) / local only
+p config           open the Claude session that built p, to extend it
+p config "ask"     send "ask" to that session and print the reply
+p help             this help
+HELP
+}
+
+_p_config() {
+  if [ $# -eq 0 ]; then
+    (cd "$_P_SESSION_DIR" && command claude --resume "$_P_SESSION")
+  else
+    (cd "$_P_SESSION_DIR" && command claude --resume "$_P_SESSION" --permission-mode auto -p "$*")
+  fi
+}
 
 p() {
+  case "$1" in
+    help|-h|--help) _p_help; return ;;
+    config) shift; _p_config "$@"; return ;;
+  esac
   local out key line target url acct
   out=$($_P_PY -I "$_P_LIST" | fzf --ansi --delimiter=$'\t' --with-nth=1,2,3 \
       --query="$*" --tiebreak=index --expect=ctrl-r,ctrl-o,ctrl-g \
