@@ -6,8 +6,9 @@ folder has no remote):
   1. git repos under ~/Programming (fast, always fresh),
   2. folders Claude Code sessions ran in (~/.claude/projects), which also finds
      repos outside ~/Programming and projects that have since moved away,
-  3. the repos of every logged-in `gh` account (cached, refreshed once a day in
-     the background so the picker never waits on the network).
+  3. the repos of every logged-in `gh` account (cached, refreshed in the
+     background when older than 10 minutes, so the picker never waits on the
+     network).
 
 Row fields: name, age, kind+description, path, url, gh-account. fzf shows the
 first three; `p` reads the last three to act on the choice.
@@ -137,7 +138,7 @@ def refresh_gh():
 def gh_repos():
     """Cached GitHub list; a stale or missing cache refreshes in the background."""
     age = time.time() - os.path.getmtime(GH_CACHE) if os.path.exists(GH_CACHE) else None
-    if age is None or age > 86400:
+    if age is None or age > 600:  # 10 minutes
         subprocess.Popen([sys.executable, "-I", __file__, "--refresh-gh"],
                          stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
                          start_new_session=True)
