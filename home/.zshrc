@@ -349,4 +349,4 @@ add-zsh-hook preexec _tmux_last_cmd
 
 # Attach to an existing tmux session (or start one) -- last, so everything
 # above is loaded even in the outer shell. No-op inside tmux.
-[[ -z $TMUX ]] && { tmux attach 2>/dev/null || tmux new -c ~; }
+[[ -z $TMUX && -z $PH_PANE ]] && { tmux attach 2>/dev/null || tmux new -c ~; }
