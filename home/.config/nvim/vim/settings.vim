@@ -29,8 +29,10 @@
     " Turn on numberin
     set number
 
-    " Keep the sign column always visible so diagnostics don't shift the text
-    set signcolumn=yes
+    " Show the sign column only when there are signs, so there is no empty gap
+    " beside the line numbers. (Was `yes`, which kept it always visible so
+    " diagnostics didn't shift the text.)
+    set signcolumn=auto
 
     " Ignore compiled files
     set wildignore=*.o,*~,*.pyc
