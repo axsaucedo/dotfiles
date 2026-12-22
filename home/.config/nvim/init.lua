@@ -59,3 +59,16 @@ end
 
 require("lsp")
 require("tips")
+
+-- In a phactory pane (PH_PANE is set), C-h/j/k/l leave Neovim at its edge
+-- into the next ph pane. vim-tmux-navigator (plugins.lua) only does that
+-- inside tmux, so these maps take over there; outside ph nothing changes.
+if vim.env.PH_PANE then
+  for key, dir in pairs({ h = "left", j = "down", k = "up", l = "right" }) do
+    vim.keymap.set("n", "<C-" .. key .. ">", function()
+      local win = vim.fn.winnr()
+      vim.cmd("wincmd " .. key)
+      if vim.fn.winnr() == win then vim.fn.system({ "ph", "move", dir }) end
+    end, { desc = "Move to the " .. dir .. " split, or the next ph pane" })
+  end
+end
