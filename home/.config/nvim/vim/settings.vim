@@ -79,9 +79,13 @@
     " we keep the terminal transparency
     let g:monokai_institute_transparent = 1
     " colorscheme monokai-institute
-    " The look of ph (colors/phactory.lua). monokai-institute turned these two on by itself.
+    " That Monokai with the light of ph round it (lua/monokai_ph.lua). To switch, now or in this line:
+    "   monokai-ph        the gutter is a strip of light
+    "   monokai-ph-names  and so are the names of functions, where they are defined
+    "   monokai-ph-fade   the strip, and the line numbers fade away from the cursor
+    "   phactory          the first pass, with code in the colours of ph too
     set cursorline cursorcolumn
-    colorscheme phactory
+    colorscheme monokai-ph-names
     let g:molokai_original = 1
     " Other popular colors
     " colorscheme monokai-phoenix
