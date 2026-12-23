@@ -35,7 +35,7 @@ local chrome = {
   DiffDelete = { fg = "#ff5f87", bg = "#3a0a14" },
 }
 
--- Only where a function is given its name, never where it is called. Bold, since neon is dark for a letter.
+-- Only where a function or a type is given its name, never where it is used. Bold, since neon is dark for a letter.
 local names = {
   ["@function"] = { link = "MonokaiPhName" },
   ["@function.method"] = { link = "MonokaiPhName" },
@@ -45,7 +45,11 @@ local names = {
   -- a language server says "function" for both, so its word does not count; Treesitter's does
   ["@lsp.type.function"] = {},
   ["@lsp.type.method"] = {},
+  -- types: our own capture, from after/queries/*/highlights.scm, which also outranks the language server
+  ["@ph.name"] = { link = "MonokaiPhName" },
   rustFuncName = { link = "MonokaiPhName" }, -- Rust has no Treesitter here
+  rustPhName = { link = "MonokaiPhName" }, -- after/syntax/rust.vim
+  rustPhImplName = { link = "MonokaiPhName" },
 }
 
 -- The numbers near the cursor, from the nearest out: pink, purple, blue, two lines each.
