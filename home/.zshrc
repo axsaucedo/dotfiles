@@ -78,6 +78,12 @@ plugins=(
 export ZSH="$HOME/.oh-my-zsh"
 source $ZSH/oh-my-zsh.sh
 
+# zsh-syntax-highlighting underlines any path that exists as you type it
+# (for example the folder in `cd some-folder`). Turn that underline off.
+# Must come after oh-my-zsh has loaded the plugin, which defines the array.
+ZSH_HIGHLIGHT_STYLES[path]=none
+ZSH_HIGHLIGHT_STYLES[path_prefix]=none
+
 # fzf-tab previews and group navigation
 zstyle ':fzf-tab:complete:cd:*' fzf-preview 'ls -1 --color=always $realpath 2>/dev/null || ls -1G $realpath'
 zstyle ':fzf-tab:complete:(vim|nvim|cat|bat):*' fzf-preview 'bat --style plain --color=always $realpath 2>/dev/null || ls $realpath'
