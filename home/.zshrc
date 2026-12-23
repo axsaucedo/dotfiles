@@ -350,11 +350,18 @@ _tmux_last_cmd() { [[ -n $TMUX ]] && tmux set -p @last_cmd "${1[1,60]}" 2>/dev/n
 add-zsh-hook preexec _tmux_last_cmd
 
 #######################################################################
+#                           phactory (ph)
+#######################################################################
+
+# The prompt in ph's colours. Only inside a ph pane; everywhere else this
+# does nothing. Must come after powerlevel10k is loaded. `ph setup` looks
+# for this line.
+[[ -z $PH_PANE ]] || source ~/.ph/prompt.zsh
+
+#######################################################################
 #                           Wrap Up
 #######################################################################
 
 # Attach to an existing tmux session (or start one) -- last, so everything
 # above is loaded even in the outer shell. No-op inside tmux.
 [[ -z $TMUX && -z $PH_PANE ]] && { tmux attach 2>/dev/null || tmux new -c ~; }
-# Added by `ph look install`. `ph look uninstall` takes it out again.
-[[ -z $PH_PANE ]] || source ~/.ph/prompt.zsh

@@ -57,7 +57,12 @@ tarz() {
 untarz() { tar -zxvf $1; }
 
 # Change folders
-alias cdp="cd ~/Programming"
+# cdp: pick a project with ph's finder and go there. Without ph, or if
+# nothing is picked, it goes to ~/Programming as it always did.
+cdp() {
+  local d
+  if (( $+commands[ph] )) && d=$(ph project) && [[ -n $d ]]; then cd "$d"; else cd ~/Programming; fi
+}
 alias cdz="cd ~/Programming/zalando"
 alias cdk="cd ~/.keys"
 alias cde="cd ~/Programming/ethical"
