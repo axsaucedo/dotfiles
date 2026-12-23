@@ -350,3 +350,5 @@ add-zsh-hook preexec _tmux_last_cmd
 # Attach to an existing tmux session (or start one) -- last, so everything
 # above is loaded even in the outer shell. No-op inside tmux.
 [[ -z $TMUX && -z $PH_PANE ]] && { tmux attach 2>/dev/null || tmux new -c ~; }
+# Added by `ph look install`. `ph look uninstall` takes it out again.
+[[ -z $PH_PANE ]] || source ~/.ph/prompt.zsh
