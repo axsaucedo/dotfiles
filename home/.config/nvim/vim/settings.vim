@@ -80,12 +80,12 @@
     let g:monokai_institute_transparent = 1
     " colorscheme monokai-institute
     " That Monokai with the light of ph round it (lua/monokai_ph.lua). To switch, now or in this line:
-    "   monokai-ph        the gutter is a strip of light
-    "   monokai-ph-names  and so are the names of functions and types, where they are defined
-    "   monokai-ph-fade   the strip, and the line numbers fade away from the cursor
+    "   phactory-monokai-plain        the gutter is a strip of light
+    "   phactory-monokai  and so are the names of functions and types, where they are defined
+    "   phactory-monokai-fade   the strip, and the line numbers fade away from the cursor
     "   phactory          the first pass, with code in the colours of ph too
     set cursorline cursorcolumn
-    colorscheme monokai-ph-names
+    colorscheme phactory-monokai
     let g:molokai_original = 1
     " Other popular colors
     " colorscheme monokai-phoenix

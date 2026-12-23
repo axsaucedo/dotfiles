@@ -1,5 +1,5 @@
 -- Monokai (monokai-institute) for the code, and the light of ph (the phactory multiplexer) round it.
--- The schemes monokai-ph, monokai-ph-names and monokai-ph-fade in colors/ are this file with more or less of it.
+-- The schemes phactory-monokai-plain, phactory-monokai and phactory-monokai-fade in colors/ are this file with more or less of it.
 --
 -- Two colours are special. In a ph pane in Ghostty, ph's shader gives what is drawn in exactly `neon`, or on a
 -- ground of exactly `deep`, its turning colours and a glow. Do not change them by even one step.
