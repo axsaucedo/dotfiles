@@ -78,7 +78,10 @@
     " (installed via plugins.lua). Theme defaults to a black background;
     " we keep the terminal transparency
     let g:monokai_institute_transparent = 1
-    colorscheme monokai-institute
+    " colorscheme monokai-institute
+    " The look of ph (colors/phactory.lua). monokai-institute turned these two on by itself.
+    set cursorline cursorcolumn
+    colorscheme phactory
     let g:molokai_original = 1
     " Other popular colors
     " colorscheme monokai-phoenix

@@ -83,7 +83,7 @@
     " buffer_idx_mode and its <leader>1..9 tab maps removed: unused, and
     " they cluttered the which-key leader popup
     let g:airline_powerline_fonts = 1
-    let g:airline_theme = "wombat"
+    let g:airline_theme = "phactory"
 
 
     function! AirlineInit()
@@ -116,7 +116,7 @@
     """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
     let g:rainbow_active = 1
     let g:rainbow_conf = {
-        \   'guifgs': ['darkorange3', 'seagreen3', 'firebrick', 'royalblue3' ],
+        \   'guifgs': ['#b98aff', '#5aabff', '#ff6ec7', '#6fe0ff' ],
         \   'ctermfgs': ['lightyellow', 'lightmagenta', 'lightblue', 'lightcyan' ],
         \}
 

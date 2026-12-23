@@ -76,7 +76,7 @@ return {
     init = function()
       require("fzf_config").setup()
     end,
-    opts = {},
+    opts = { fzf_colors = true }, -- fzf itself in the colours of the scheme
   },
   -- Colour parentheses
   { "luochen1990/rainbow", event = { "BufReadPost", "BufNewFile" } },
@@ -277,20 +277,44 @@ return {
       vim.g.power_mode_fire_wall_enabled = 0
       vim.g.power_mode_combo_enabled = 1
       vim.g.power_mode_combo_position = "top-right"
-      vim.g.power_mode_color_1 = "#FF0000"
       vim.g.hud_linter_duration = 2
     end,
     -- The plugin auto-setups on VimEnter, which has already fired by the
     -- time InsertEnter loads it — call setup explicitly instead.
     config = function()
-      require("power-mode").setup()
+      -- The colours of ph: a burst picks from all eight, so amber, green and red are not among them. Each is
+      -- { letters, ground, cterm letters, cterm ground }.
+      require("power-mode").setup({
+        colors = {
+          color_1 = { "#5aabff", "NONE", 75, "NONE" }, -- blue
+          color_2 = { "#ff6ec7", "NONE", 206, "NONE" }, -- pink
+          color_3 = { "#b98aff", "NONE", 141, "NONE" }, -- purple
+          color_4 = { "#6fe0ff", "NONE", 81, "NONE" }, -- cyan
+          color_5 = { "#ff5e87", "NONE", 204, "NONE" }, -- hot pink
+          color_6 = { "#ffa6dc", "NONE", 218, "NONE" }, -- pale pink
+          color_7 = { "#00b0ff", "NONE", 39, "NONE" }, -- deep blue
+          color_8 = { "#a870ff", "NONE", 135, "NONE" }, -- the theme's purple
+        },
+        backspace = { colors = { 5, 6 } }, -- the embers of a deletion
+        combo = {
+          background = { "NONE", "NONE" }, -- needs power-mode.patch; without it the box stays #0a0a1a
+          -- From cool to hot, and at the top the neon that ph's shader lights.
+          level_colors = {
+            [0] = { "#5aabff", 75 },
+            [1] = { "#6fe0ff", 81 },
+            [2] = { "#b98aff", 141 },
+            [3] = { "#ff6ec7", 206 },
+            [4] = { "#b82cff", 129 },
+          },
+        },
+      })
     end,
   },
   {
     "sphamba/smear-cursor.nvim",
     event = { "CursorMoved", "CursorMovedI" },
     config = function()
-      require("smear_cursor").enabled = true
+      require("smear_cursor").setup({ cursor_color = "#b98aff" })
     end,
   },
   {
