@@ -535,6 +535,9 @@ gpgd () {
     gpg -d $1 | vim -
 }
 # Joplin
+# Joplin in the colours of ph; `command joplin` is the plain one
+alias joplin="node -r ~/.config/joplin-look/phactory.js ~/Programming/bin/joplin"
+
 alias joplin-reload="/Users/asaucedo/Programming/lib/joplin-export/joplin-export-job.sh"
 alias cdg='cd $GOPATH'
 # Function to convert mp4 to gif - params:
