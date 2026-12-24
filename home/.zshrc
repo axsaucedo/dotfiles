@@ -356,7 +356,7 @@ add-zsh-hook preexec _tmux_last_cmd
 # The prompt in ph's colours. Only inside a ph pane; everywhere else this
 # does nothing. Must come after powerlevel10k is loaded. `ph setup` looks
 # for this line.
-[[ -z $PH_PANE ]] || source ~/.ph/prompt.zsh
+[[ -z $PH_PANE ]] || source ${PH_DIR:-$HOME/.ph}/prompt.zsh   # the real ph, or the staging copy (ph --dev) in its panes
 
 #######################################################################
 #                           Wrap Up
