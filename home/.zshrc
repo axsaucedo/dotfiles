@@ -362,6 +362,10 @@ add-zsh-hook preexec _tmux_last_cmd
 #                           Wrap Up
 #######################################################################
 
-# Attach to an existing tmux session (or start one) -- last, so everything
-# above is loaded even in the outer shell. No-op inside tmux.
-[[ -z $TMUX && -z $PH_PANE ]] && { tmux attach 2>/dev/null || tmux new -c ~; }
+# Attach to ph (it starts its daemon if none runs, and brings the last layout
+# back) -- last, so everything above is loaded even in the outer shell. No-op
+# inside ph and inside tmux, and for a shell with no terminal. Detach with C-a d
+# to get the plain shell; `ph --dev` there is the staging copy.
+[[ -o interactive && -t 0 && -z $PH_PANE && -z $TMUX ]] && (( $+commands[ph] )) && ph
+# tmux, as it was before ph (2026-12-24):
+# [[ -z $TMUX && -z $PH_PANE ]] && { tmux attach 2>/dev/null || tmux new -c ~; }
